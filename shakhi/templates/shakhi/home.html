@@ -1,0 +1,251 @@
+{% extends 'shakhi/base.html' %}
+{% load static %}
+
+{% block content %}
+  <style>
+    /* Hero Banner */
+    .hero {
+      /* Using a deep navy overlay to ensure text readability over any background image */
+      background: linear-gradient(rgba(26, 35, 126, 0.85), rgba(26, 35, 126, 0.85)), url('https://images.unsplash.com/photo-1593113563332-e147ce1009bf?auto=format&fit=crop&w=1920&q=80') center/cover;
+      color: #fff;
+      padding: 100px 0;
+      text-align: center;
+      border-bottom: 5px solid var(--brand-magenta);
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 800px;
+      margin: 0 auto 40px;
+      font-weight: 300;
+    }
+    .hero .btn-primary {
+      background-color: var(--brand-green);
+      color: white;
+      padding: 14px 32px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: background 0.3s;
+    }
+    .hero .btn-primary:hover {
+      background-color: #1b5e20;
+    }
+    
+    /* Core Pillars Section */
+    .about-section {
+      padding: 80px 0;
+      background: #fff;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .section-title h2 {
+      color: var(--brand-navy);
+      font-size: 2.2rem;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 3px;
+      background-color: var(--brand-magenta);
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    
+    /* Grid Layout */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    .pillar-card {
+      background: var(--bg-light);
+      padding: 40px 30px;
+      border-radius: 8px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid #eaeaea;
+    }
+    .pillar-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+      border-bottom: 4px solid var(--brand-green);
+    }
+    .pillar-card i {
+      font-size: 3rem;
+      color: var(--brand-magenta);
+      margin-bottom: 20px;
+    }
+    .pillar-card h3 {
+      color: var(--brand-navy);
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    .pillar-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    
+    /* Split News & Notice Layout */
+    .news-section {
+      padding: 80px 0;
+    }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+    
+    /* Left Column: News */
+    .news-list {
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      border: 1px solid #eaeaea;
+    }
+    .news-item {
+      border-bottom: 1px solid #eee;
+      padding: 15px 0;
+    }
+    .news-item:last-child {
+      border-bottom: none;
+    }
+    .news-date {
+      color: var(--brand-magenta);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .news-title {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+    .news-title:hover {
+      color: var(--brand-navy);
+    }
+    
+    /* Right Column: Notice Board */
+    .notice-board {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 30px;
+      border-radius: 8px;
+    }
+    .notice-board h3 {
+      margin-bottom: 20px;
+      color: var(--brand-yellow);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 10px;
+    }
+    .notice-item {
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+    }
+    .notice-item a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      display: block;
+    }
+    .notice-item a:hover {
+      color: var(--brand-yellow);
+    }
+    
+    /* Responsive adjustment for the split grid */
+    @media (max-width: 900px) {
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Empowering Women, Transforming Nepal</h1>
+      <p>A leading organization dedicated to the empowerment of poor and excluded communities, fighting for human rights, social justice, and proactive rural development.</p>
+      <a href="#" class="btn-primary">Learn About Our Mission</a>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Core Priorities</h2>
+        <p style="margin-top:20px; color:var(--text-muted); max-width:700px; margin-inline:auto;">Focused on sustainable development and creating an enabling environment for civic space, gender equality, and transparent governance.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <i class="fas fa-book-reader"></i>
+          <h3>Education & Capacity</h3>
+          <p>Providing essential skill development, literacy programs, and institutional capacity strengthening for women.</p>
+        </div>
+        <div class="pillar-card">
+          <i class="fas fa-hands-helping"></i>
+          <h3>Social Justice</h3>
+          <p>Advocating for democratic rights, mitigating gender-based violence, and promoting inclusive local policies.</p>
+        </div>
+        <div class="pillar-card">
+          <i class="fas fa-seedling"></i>
+          <h3>Economic Empowerment</h3>
+          <p>Initiating pro-poor development programs and fostering long-term financial independence in rural communities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="news-section">
+    <div class="container news-grid">
+      <!-- Left: News & Press Releases -->
+      <div class="news-list">
+        <h3 style="color: var(--brand-navy); margin-bottom: 20px; font-size: 1.5rem;">Latest Updates</h3>
+
+        <div class="news-item">
+          <span class="news-date"><i class="far fa-calendar-alt"></i> 10 July 2026</span>
+          <a href="#" class="news-title">Annual General Meeting Concludes Successfully in Bara District</a>
+        </div>
+        <div class="news-item">
+          <span class="news-date"><i class="far fa-calendar-alt"></i> 28 June 2026</span>
+          <a href="#" class="news-title">SHAKHI Distributes Skill-Development Kits to Marginalized Communities</a>
+        </div>
+        <div class="news-item">
+          <span class="news-date"><i class="far fa-calendar-alt"></i> 15 June 2026</span>
+          <a href="#" class="news-title">Joint Press Release: Civil Society Organizations Call for Policy Reforms</a>
+        </div>
+      </div>
+
+      <!-- Right: Important Notices -->
+      <div class="notice-board">
+        <h3><i class="fas fa-bullhorn"></i> Notice Board</h3>
+        <div class="notice-item">
+          <a href="#">► Call for Applications: Community Mobilizer (Bara District) - Deadline: 20 July</a>
+        </div>
+        <div class="notice-item">
+          <a href="#">► Publication: Annual Progress Report 2025/2026 is now available for download.</a>
+        </div>
+        <div class="notice-item">
+          <a href="#">► Notice regarding upcoming health awareness camp in Pheta Rural Municipality.</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
